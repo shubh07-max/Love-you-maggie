@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You Maggie ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff006e, #8338ec, #3a86ff, #06ffa5);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            cursor: none;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Heart Rain */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff69b4;
+            pointer-events: none;
+            animation: heartFall linear infinite;
+            z-index: 1;
+            text-shadow: 0 0 10px #ff69b4;
+        }
+
+        @keyframes heartFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            box-shadow: 0 0 20px #ff69b4;
+            animation: cursorPulse 1.5s infinite;
+        }
+
+        @keyframes cursorPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+
+        /* Password Screen */
+        .password-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            text-align: center;
+            color: white;
+        }
+
+        .password-input {
+            width: 300px;
+            padding: 15px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 25px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            font-family: inherit;
+        }
+
+        .password-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        /* Main Content */
+        .stage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1s ease;
+            z-index: 10;
+        }
+
+        .stage.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .stage-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 10vw, 8rem);
+            color: white;
+            margin-bottom: 50px;
+            text-shadow: 0 0 40px rgba(255,255,255,0.9);
+            animation: titleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .love-lines {
+            max-width: 800px;
+            margin: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .love-line {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px 30px;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            color: white;
+            border-left: 5px solid #ff69b4;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards;
+            position: relative;
+        }
+
+        .love-line:nth-child(1) { animation-delay: 0.2s; }
+        .love-line:nth-child(2) { animation-delay: 0.4s; }
+        .love-line:nth-child(3) { animation-delay: 0.6s; }
+        .love-line:nth-child(4) { animation-delay: 0.8s; }
+        .love-line:nth-child(5) { animation-delay: 1s; }
+        .love-line:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .love-line.hindi {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            direction: rtl;
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 50px;
+            box-shadow: 0 15px 40px rgba(255,105,180,0.4);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255,105,180,0.6);
+        }
+
+        /* Final Love Message */
+        .final-love {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff69b4;
+            text-shadow: 0 0 50px #ff69b4;
+            animation: heartbeat 1.5s infinite;
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-line { font-size: 1.1rem; padding: 20px; }
+            .next-btn { padding: 15px 30px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Password Screen -->
+    <div class="password-screen" id="passwordScreen">
+        <h1 class="password-title">💕 Private Love Letter 💕</h1>
+        <p style="font-size: 1.3rem; margin-bottom: 30px;">Enter Password to Unlock:</p>
+        <input type="password" class="password-input" id="passwordInput" placeholder="Enter password..." maxlength="10">
+        <button class="next-btn" onclick="checkPassword()" style="margin-top: 20px;">Unlock Love ❤️</button>
+    </div>
+
+    <!-- Stage 1 -->
+    <div class="stage active" id="stage1">
+        <h1 class="stage-title">I Love You Maggie 💖</h1>
+        <div class="love-lines">
+            <div class="love-line">"Tum hi ho... Ab tum hi ho, Zindagi ab tum hi ho" - Arijit Singh</div>
+            <div class="love-line hindi">"तेरी आँखों में खो जाना चाहता हूँ, तेरे बिना जीना नहीं चाहता" ❤️</div>
+            <div class="love-line">"Chain aaye mere body re, Tu khwaab mein aa gayi" - Arijit Singh</div>
+            <div class="love-line hindi">"मैं तुझे कितना चाहता हूँ ये दिल भी न जाने" - पवन सिंह</div>
+            <div class="love-line">"मेरी जान, तू मेरी जान है, तेरे बिना अधूरा हूँ मैं" ❤️</div>
+            <div class="love-line">"तुमसे ही... हर खुशी है, तुमसे ही हर गम भी" - Arijit Singh</div>
+        </div>
+        <button class="next-btn" onclick="nextStage(2)">Next Stage ➡️</button>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="stage" id="stage2">
+        <h1 class="stage-title">Love You Guddu 😍</h1>
+        <div class="love-lines">
+            <div class="love-line">"सोच ना सका था कभी, ये दिल इतना बेकरार होगा" - Arijit Singh</div>
+            <div class="love-line hindi">"गुड्डू तू मेरी जान है, तेरे बिना जीना मुश्किल" 💕</div>
+            <div class="love-line">"तेरे बिना जिया ना जाए, तू ही तो है मेरी जिंदगी" - पवन सिंह</div>
+            <div class="love-line">"मैं तो हूँ यहाँ तेरे लिए, तू जहाँ भी होगी मेरे लिए" - Arijit Singh</div>
+            <div class="love-line hindi">"तेरी एक मुस्कान से दिल खुश हो जाता है मेरा" 😘</div>
+            <div class="love-line">"लग जा गले के फेर ले दुनिया को गुम" ❤️</div>
+        </div>
+        <button class="next-btn" onclick="nextStage(3)">Next Stage ➡️</button>
+    </div>
+
+    <!-- Stage 3 -->
+    <div class="stage" id="stage3">
+        <h1 class="stage-title">Ek Kissi Chahiye 😘</h1>
+        <div class="love-lines">
+            <div class="love-line">"एक किस्सी चाहिए, तेरी होठों से" - पवन सिंह</div>
+            <div class="love-line">"मुझे बस तेरी एक नजमा चाहिए, बाकी सब भूल जाऊंगा" - Arijit Singh</div>
+            <div class="love-line hindi">"तेरे होंठों का रंग चुरा लूँ, बस एक बार तो छू लूँ" 💋</div>
+            <div class="love-line">"तेरी आँखों में खो जाना चाहूँ, तेरे करीब आ जाना चाहूँ" ❤️</div>
+            <div class="love-line hindi">"गुड्डू एक किस्सी दे दे ना, दिल को सुकून मिल जाएगा" 😍</div>
+            <div class="love-line">"तुम्हीं तो जन्नत हो मेरी, बस एक मुलाकात हो जाए" - Arijit Singh</div>
+        </div>
+        <div class="final-love">LOVE YOU KAREJA 💖💖💖</div>
+    </div>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Heart Rain
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💖', '💕', '💗', '💝', '💘', '❤️'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Password Check
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === 'sugguu') {
+                document.getElementById('passwordScreen').style.display = 'none';
+                document.getElementById('stage1').classList.add('active');
+            } else {
+                alert('❌ Wrong Password! Try Again 💕');
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        // Enter key for password
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Next Stage
+        let currentStage = 1;
+        function nextStage(stageNum) {
+            document.getElementById('stage' + currentStage).classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('stage' + stageNum).classList.add('active');
+                currentStage = stageNum;
+            }, 1000);
+        }
+
+        // Auto typing for logo
+        const text = "I Love You Maggie";
+        let i = 0;
+        const logo = document.querySelector('.stage-title');
+        function typeWriter() {
+            if (i < text.length) {
+                logo.textContent = text.slice(0, i + 1);
+                i++;
+                setTimeout(typeWriter, 150);
+            }
+        }
+
+        // Restart typing on stage change
+        document.querySelectorAll('.stage-title').forEach(title => {
+            title.addEventListener('animationiteration', function() {
+                i = 0;
+                typeWriter();
+            });
+        });
+    </script>
+</body>
+</html>
